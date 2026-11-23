@@ -453,6 +453,22 @@ o el oscuro.
     (with-eval-after-load 'ef-themes
       (ef-themes-load-random-light))
 #+END_SRC
+
+Para elegir un tema viendo cómo se ve antes de confirmarlo se usa
+=M-x consult-theme=: al moverse por la lista, consult carga cada tema como
+vista previa, y =C-g= vuelve al tema anterior. Como =consult-theme= llama a
+~load-theme~ directamente, ef-themes no corre su ~ef-themes-post-load-hook~, y
+los colores propios de la modeline y del markup de org y markdown quedarían
+con la paleta del tema anterior. El siguiente bloque corre ese hook cada vez
+que se activa un tema ef, sin importar qué comando lo cargó. Cuando el tema se
+carga con los comandos de ef-themes, el hook corre dos veces; el resultado es
+el mismo.
+#+BEGIN_SRC emacs-lisp
+    (add-hook 'enable-theme-functions
+              (lambda (theme)
+                (when (string-prefix-p "ef-" (symbol-name theme))
+                  (run-hooks 'ef-themes-post-load-hook))))
+#+END_SRC
 ** modeline
 Mode line propia, portada de la de [[https://github.com/protesilaos/dotfiles][Protesilaos]] (=prot-modeline.el=). La idea
 central es que casi todos los segmentos se dibujan *solo en la ventana
@@ -1212,7 +1228,12 @@ En el bufer puedes hacer las siguientes cosas
            ("M-s M-o" . consult-outline)
            ("C-s" . consult-line)
            ("C-S" . consult-line-multi)
-           ("C-x b" . consult-buffer)))
+           ("C-x b" . consult-buffer))
+    :config
+    ;; La vista previa de `consult-theme' espera 0,3 s sin movimiento antes de
+    ;; cargar el tema: cada carga tarda del orden de 130 ms y, sin la espera,
+    ;; recorrer la lista rápido se siente trabado.
+    (consult-customize consult-theme :preview-key '(:debounce 0.3 any)))
 #+end_src
 
 ** rainbow
