@@ -4,8 +4,8 @@
  * Requiere que la aplicación esté en la lista de aplicaciones de la extensión.
  * Una aplicación fuera de la lista deja ver sin efecto lo que hay detrás.
  *
- * El vidrio es claro u oscuro según el tema de GNOME Shell. Con el tema oscuro la
- * ventana no pinta fondo; con el claro conserva una parte para que el texto se lea.
+ * El vidrio es claro u oscuro según el tema de GNOME Shell, y la ventana no pinta
+ * fondo propio en ninguno de los dos.
  */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -24,9 +24,9 @@
 @media (prefers-color-scheme: light) {
   :root {
     /* Opacidad de la ventana: 0% deja solo el vidrio y 100% es el aspecto original.
-     * Bajo 40%, el texto no se lee si GNOME Shell sigue en oscuro, porque el
-     * vidrio también es oscuro en ese caso. */
-    --window-bg-color: color-mix(in srgb, @window_bg_color 40%, transparent);
+     * Bajo 40%, el texto solo se lee si la extensión Light Style está activa. Sin
+     * ella, GNOME Shell sigue en oscuro y el vidrio detrás del texto también. */
+    --window-bg-color: color-mix(in srgb, @window_bg_color 0%, transparent);
     --view-bg-color: transparent;
     --headerbar-bg-color: transparent;
     --headerbar-backdrop-color: transparent;
