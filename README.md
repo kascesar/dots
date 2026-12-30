@@ -21,6 +21,7 @@ bash setup.sh
 | `emacs/` | Config literate en `config.org`, script de symlinks |
 | `fastfetch/` | Resumen del sistema al estilo neofetch |
 | `git/` | `.gitconfig` con delta como pager |
+| `gnome/` | Vidrio líquido para menús y ventanas, tema claro/oscuro y logo de fondo |
 | `kitty/` | `kitty.conf` y tema de colores |
 | `micro/` | Editor de terminal, configurado como editor de commits |
 | `popshell/` | Keybindings de Pop!_Shell para teclado 60% |

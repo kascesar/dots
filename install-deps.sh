@@ -147,6 +147,13 @@ if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
         && rm -f /tmp/blur-my-shell.zip \
         || echo "  Advertencia: no se pudo instalar Blur My Shell, continúa manualmente."
     fi
+
+    # Light Style — menús claros de GNOME Shell cuando el tema del sistema es claro
+    if [ "$PM" = "dnf" ]; then
+        try_install gnome-shell-extension-light-style
+    else
+        echo "  light-style: instalación automática solo en Fedora."
+    fi
 else
     echo ""
     echo "==> Extensiones GNOME: sesion grafica no detectada — omitiendo."

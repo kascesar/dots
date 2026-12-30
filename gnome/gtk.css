@@ -1,0 +1,44 @@
+/* Fondo transparente para las aplicaciones GTK 4 que usan libadwaita, para que se
+ * vea detrás el mismo vidrio que Blur my Shell dibuja en los menús.
+ *
+ * Requiere que la aplicación esté en la lista de aplicaciones de la extensión.
+ * Una aplicación fuera de la lista deja ver sin efecto lo que hay detrás.
+ *
+ * El vidrio es claro u oscuro según el tema de GNOME Shell. Con el tema oscuro la
+ * ventana no pinta fondo; con el claro conserva una parte para que el texto se lea.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window-bg-color: transparent;
+    --view-bg-color: transparent;
+    --headerbar-bg-color: transparent;
+    --headerbar-backdrop-color: transparent;
+    /* Velo blanco leve que distingue el panel lateral del contenido. */
+    --sidebar-bg-color: rgb(255 255 255 / 4%);
+    --sidebar-backdrop-color: rgb(255 255 255 / 4%);
+    --secondary-sidebar-bg-color: rgb(255 255 255 / 2%);
+    --secondary-sidebar-backdrop-color: rgb(255 255 255 / 2%);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Opacidad de la ventana: 0% deja solo el vidrio y 100% es el aspecto original.
+     * Bajo 40%, el texto no se lee si GNOME Shell sigue en oscuro, porque el
+     * vidrio también es oscuro en ese caso. */
+    --window-bg-color: color-mix(in srgb, @window_bg_color 40%, transparent);
+    --view-bg-color: transparent;
+    --headerbar-bg-color: transparent;
+    --headerbar-backdrop-color: transparent;
+    /* Velo oscuro leve que distingue el panel lateral del contenido. */
+    --sidebar-bg-color: rgb(0 0 0 / 4%);
+    --sidebar-backdrop-color: rgb(0 0 0 / 4%);
+    --secondary-sidebar-bg-color: rgb(0 0 0 / 2%);
+    --secondary-sidebar-backdrop-color: rgb(0 0 0 / 2%);
+  }
+}
+
+/* La ventana de Archivos usa el color de las zonas de contenido como fondo. */
+window.view {
+  background-color: var(--window-bg-color);
+}

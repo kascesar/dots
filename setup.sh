@@ -123,8 +123,28 @@ if gnome-extensions list 2>/dev/null | grep -q "blur-my-shell@aunetx"; then
     gnome-extensions enable blur-my-shell@aunetx
     dconf load /org/gnome/shell/extensions/blur-my-shell/ < "$DOTS/popshell/blur-my-shell.dconf"
     echo "  blur-my-shell: configuracion aplicada."
+    # Deja transparentes las ventanas GTK 4: solo sirve con el vidrio de Blur My Shell detrás
+    symlink "$DOTS/gnome/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 else
     echo "  Blur My Shell no detectada — instala primero con install-deps.sh."
+fi
+
+echo ""
+echo "==> light style..."
+if gnome-extensions list 2>/dev/null | grep -q "light-style@gnome-shell-extensions.gcampax.github.com"; then
+    gnome-extensions enable light-style@gnome-shell-extensions.gcampax.github.com
+    echo "  light-style: activada."
+else
+    echo "  Light Style no detectada — instala con install-deps.sh, cierra sesion y ejecuta setup.sh de nuevo."
+fi
+
+echo ""
+echo "==> logo de fedora en el fondo..."
+if gnome-extensions list 2>/dev/null | grep -q "background-logo@fedorahosted.org"; then
+    dconf load /org/gnome/shell/extensions/background-logo/ < "$DOTS/gnome/background-logo.dconf"
+    echo "  background-logo: configuracion aplicada."
+else
+    echo "  Background Logo no detectada — omitiendo."
 fi
 
 echo ""
